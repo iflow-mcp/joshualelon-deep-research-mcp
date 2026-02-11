@@ -14,25 +14,25 @@ mcp = FastMCP("Deep Research")
 
 @mcp.tool()
 async def deep_research(
-    query: str, 
+    query: str,
     tone: str = "objective",
     ctx: Context = None
 ) -> Dict[Any, Any]:
     """
     Perform deep research on a given query using multiple AI agents.
-    
+
     Args:
         query: The research question or topic to investigate
         tone: Research tone (objective, critical, optimistic, balanced, skeptical)
         ctx: MCP context for progress reporting
-        
+
     Returns:
         A dictionary containing the research results and analysis
     """
     try:
         # Convert tone string to enum
         tone_enum = getattr(Tone, tone.capitalize(), Tone.Objective)
-        
+
         # Define a stream output handler that reports progress via MCP
         async def stream_output(type: str, key: str, value: Any, _):
             if ctx:
@@ -62,6 +62,10 @@ async def deep_research(
             "error": str(e)
         }
 
+def main():
+    """Main entry point for the MCP server."""
+    mcp.run()
+
 if __name__ == "__main__":
     # Run the server
-    mcp.run() 
+    main()
